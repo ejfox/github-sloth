@@ -1,0 +1,27 @@
+[package]
+name = "github-sloth"
+version = "0.1.0"
+edition = "2024"
+description = "A minimalist terminal UI for GitHub PRs, reviews, status checks, and CI. Complementary to lazygit."
+license = "MIT"
+repository = "https://github.com/ejfox/github-sloth"
+readme = "README.md"
+keywords = ["github", "tui", "pr", "ratatui", "cli"]
+categories = ["command-line-utilities"]
+
+[[bin]]
+name = "sloth"
+path = "src/main.rs"
+
+[dependencies]
+anyhow = "1"
+crossterm = "0.28"
+ratatui = "0.29"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+chrono = { version = "0.4", default-features = false, features = ["clock", "serde"] }
+
+[profile.release]
+lto = true
+strip = true
+codegen-units = 1
